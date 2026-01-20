@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endex Hero Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#011515',
+                        border: '#1a2e2e',
+                        accent: '#00ff9d',
+                        input: '#0a1f1f',
+                        'input-border': '#2a3f3f',
+                    },
+                    fontFamily: {
+                        serif: ['Times New Roman', 'Times', 'serif'],
+                        mono: ['Courier New', 'Courier', 'monospace'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Grid Background for the bottom section */
+        .teal-grid-bg {
+            background-color: #011515;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 157, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 157, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            position: relative;
+        }
+        
+        .teal-grid-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0, 77, 77, 0.6) 0%, rgba(1, 21, 21, 1) 90%);
+            pointer-events: none;
+        }
+
+        /* Play Button Triangle */
+        .play-icon {
+            width: 0; 
+            height: 0; 
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 18px solid white;
+            margin-left: 4px;
+        }
+        
+        /* Custom Selection Color */
+        ::selection {
+            background: #00ff9d;
+            color: #000;
+        }
+    </style>
+</head>
+<body class="bg-background text-white min-h-screen flex font-sans antialiased overflow-x-hidden">
+
+    <!-- Left Gutter (Line Numbers) -->
+    <div class="hidden lg:flex flex-col w-12 border-r border-border shrink-0 items-center pt-32 select-none">
+        <div class="text-gray-600 font-mono text-xs relative pr-2">
+            1
+            <!-- Small triangle indicator -->
+            <div class="absolute -right-3 top-1 w-0 h-0 border-t-[3px] border-t-transparent border-l-[4px] border-l-gray-500 border-b-[3px] border-b-transparent"></div>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col relative w-full">
+        
+        <!-- Navbar -->
+        <header class="flex justify-between items-center px-6 py-5 border-b border-border bg-background/95 backdrop-blur-sm z-50">
+            <div class="flex items-center gap-12">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="grid grid-cols-2 gap-[2px] w-5 h-5">
+                        <div class="bg-white rounded-[1px]"></div>
+                        <div class="bg-white rounded-[1px]"></div>
+                        <div class="bg-white rounded-[1px]"></div>
+                        <div class="bg-white/40 rounded-[1px] group-hover:bg-white transition-colors"></div>
+                    </div>
+                    <span class="text-xl font-medium tracking-wide">Endex</span>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 text-[15px] text-gray-300">
+                    <a href="#" class="hover:text-white transition-colors">Security</a>
+                    <a href="#" class="hover:text-white transition-colors">Careers</a>
+                    <a href="#" class="hover:text-white transition-colors">Enterprise</a>
+                </nav>
+            </div>
+            
+            <!-- Right Action -->
+            <a href="#" class="text-[15px] text-gray-300 hover:text-white transition-colors">Enterprise sales</a>
+        </header>
+
+        <!-- Announcement Bar -->
+        <div class="border-b border-border py-3.5 flex justify-center items-center px-4 bg-background">
+            <p class="font-mono text-accent text-[11px] md:text-xs tracking-[0.15em] uppercase text-center">
+                Announcing $14M Led By OpenAI Startup Fund
+            </p>
+        </div>
+
+        <!-- Hero Content -->
+        <main class="flex-1 flex flex-col items-center pt-24 md:pt-32 relative z-10">
+            
+            <!-- Headline -->
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.1] text-center mb-6 tracking-tight text-white drop-shadow-sm px-4">
+                AI Built For Excel
+            </h1>
+            
+            <!-- Subheadline -->
+            <p class="text-gray-300 text-lg md:text-[1.35rem] font-light text-center max-w-3xl px-6 mb-12 leading-relaxed tracking-wide text-gray-400">
+                An Excel-native AI Agent that accelerates financial modeling and data analysis
+            </p>
+
+            <!-- CTA Form -->
+            <div class="w-full max-w-[480px] px-4 mb-5">
+                <form class="flex flex-col sm:flex-row w-full shadow-lg" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Business Email" required
+                        class="flex-1 bg-input border border-input-border text-white px-5 py-3.5 text-[15px] outline-none focus:border-gray-500 placeholder-gray-500 transition-colors rounded-t-sm sm:rounded-l-sm sm:rounded-tr-none">
+                    <button type="submit" 
+                        class="bg-white text-black font-medium px-8 py-3.5 text-[15px] whitespace-nowrap hover:bg-gray-200 transition-colors rounded-b-sm sm:rounded-r-sm sm:rounded-bl-none">
+                        Request Access
+                    </button>
+                </form>
+            </div>
+
+            <!-- Footer Link -->
+            <p class="text-gray-500 text-xs md:text-[13px] mb-20 md:mb-28 tracking-wide">
+                to accelerate access, <a href="#" class="underline decoration-gray-600 underline-offset-4 hover:text-gray-400 transition-colors">email sales@endex.ai</a>
+            </p>
+
+            <!-- Image Section -->
+            <div class="w-full relative border-t border-border teal-grid-bg">
+                <!-- Content Container -->
+                <div class="relative w-full max-w-[1200px] mx-auto px-4 sm:px-8 pt-12 md:pt-16 pb-0">
+                    
+                    <!-- Browser/Window Frame -->
+                    <div class="relative rounded-t-lg overflow-hidden shadow-2xl border border-white/10 bg-[#f0f0f0]">
+                        
+                        <!-- Mockup Image -->
+                        <!-- Using a placeholder that mimics the Excel interface layout -->
+                        <div class="relative w-full aspect-[16/10] bg-white">
+                            <img src="https://placehold.co/1600x1000/e6e6e6/a3a3a3?text=Excel+Interface+Preview" alt="Endex Excel Interface" class="w-full h-full object-cover opacity-90">
+                            
+                            <!-- Overlay to simulate the UI complexity if using a flat placeholder -->
+                            <div class="absolute top-0 left-0 w-full h-8 bg-[#f3f3f3] border-b border-gray-300 flex items-center px-2 gap-2">
+                                <div class="w-16 h-4 bg-gray-300 rounded-sm"></div>
+                                <div class="w-16 h-4 bg-gray-200 rounded-sm"></div>
+                                <div class="w-16 h-4 bg-gray-200 rounded-sm"></div>
+                            </div>
+                            <div class="absolute top-8 left-0 w-full h-12 bg-[#f9f9f9] border-b border-gray-300 flex items-center px-4 gap-4">
+                                <div class="w-6 h-6 bg-gray-300 rounded-sm"></div>
+                                <div class="w-px h-8 bg-gray-300 mx-2"></div>
+                                <div class="flex gap-2">
+                                    <div class="w-8 h-6 bg-gray-200 rounded-sm"></div>
+                                    <div class="w-8 h-6 bg-gray-200 rounded-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center z-20">
+                            <button class="w-20 h-20 bg-black rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-2xl group cursor-pointer">
+                                <div class="play-icon group-hover:border-l-gray-200 transition-colors"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
